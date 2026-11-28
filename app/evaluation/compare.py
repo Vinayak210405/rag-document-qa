@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
+from app.evaluation.stats import bootstrap_ci, sign_test_p
+
 _EPS = 1e-9
 
 
@@ -30,6 +32,15 @@ class MetricRow:
     wins: int  # questions where B is better than A
     losses: int  # questions where B is worse than A
     ties: int
+    ci_low: float | None = None  # 95% bootstrap CI of the mean paired difference (B - A)
+    ci_high: float | None = None
+    p_sign: float | None = None  # exact two-sided sign test on wins/losses
+
+    @property
+    def significant(self) -> bool:
+        """CI excludes zero AND the sign test agrees at 0.05. Deliberately conservative."""
+        return (self.ci_low is not None and self.ci_high is not None and (self.ci_low > 0 or self.ci_high < 0)
+                and self.p_sign is not None and self.p_sign < 0.05)
 
     @property
     def delta(self) -> float:
@@ -62,12 +73,15 @@ def _rows(a: dict, b: dict, a_agg: dict, b_agg: dict, ids: set[str] | None) -> l
             continue
         key = "rr" if name == "mrr" else name
         wins = losses = ties = 0
-        for qid in qa.keys() & qb.keys():
+        diffs: list[float] = []
+        for qid in sorted(qa.keys() & qb.keys()):
             if ids is not None and qid not in ids:
                 continue
             diff = qb[qid][key] - qa[qid][key]
+            diffs.append(diff)
             wins, losses, ties = wins + (diff > _EPS), losses + (diff < -_EPS), ties + (abs(diff) <= _EPS)
-        rows.append(MetricRow(name, value_a, b_agg[name], wins, losses, ties))
+        _, lo, hi = bootstrap_ci(diffs)
+        rows.append(MetricRow(name, value_a, b_agg[name], wins, losses, ties, lo, hi, sign_test_p(wins, losses)))
     return rows
 
 
@@ -94,11 +108,15 @@ def compare_runs(a: dict, b: dict, *, force: bool = False) -> Comparison:
 
 
 def _fmt(rows: Sequence[MetricRow], indent: str = "") -> list[str]:
-    head = f"{indent}{'metric':<12}{'A':>8}{'B':>8}{'delta':>9}  {'better/worse/same questions':<28}verdict"
+    head = (f"{indent}{'metric':<12}{'A':>8}{'B':>8}{'delta':>9}  {'95% CI of delta':<19}"
+            f"{'better/worse/same':<19}{'sign p':>7}  verdict")
     lines = [head]
     for r in rows:
-        lines.append(f"{indent}{r.metric:<12}{r.a:>8.3f}{r.b:>8.3f}{r.delta:>+9.3f}  "
-                     f"{f'{r.wins} / {r.losses} / {r.ties}':<28}{r.verdict}")
+        ci = f"[{r.ci_low:+.3f}, {r.ci_high:+.3f}]" if r.ci_low is not None else "n/a"
+        p = f"{r.p_sign:.3f}" if r.p_sign is not None else "n/a"
+        verdict = r.verdict + (" (significant)" if r.significant else " (not significant)" if r.verdict != "same" else "")
+        lines.append(f"{indent}{r.metric:<12}{r.a:>8.3f}{r.b:>8.3f}{r.delta:>+9.3f}  {ci:<19}"
+                     f"{f'{r.wins} / {r.losses} / {r.ties}':<19}{p:>7}  {verdict}")
     return lines
 
 
@@ -111,7 +129,8 @@ def format_comparison(c: Comparison) -> str:
     for cat, rows in c.by_category.items():
         lines += ["", f"{cat}", *_fmt([r for r in rows if r.metric in focus], "  ")]
     lines += ["", f"Caution: only {c.n_questions} answerable questions, and categories have 2-4 each. Differences backed by "
-                  "one or two questions are noise, not evidence."]
+                  "one or two questions are noise, not evidence. 'Significant' = bootstrap CI excludes 0 and sign test p<0.05; "
+                  "with many metrics compared, expect some false positives."]
     return "\n".join(lines)
 
 
