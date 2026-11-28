@@ -266,3 +266,11 @@ and documented, not hidden. A lexical embedder cannot tell "20 days" from "24 da
 - **Decision**: `app.evaluation.stats` (stdlib, seeded) gives a percentile-bootstrap 95% CI of the mean paired per-question difference and an exact two-sided sign test. `compare` prints both and labels a change "significant" only if the CI excludes 0 *and* sign p < 0.05.
 - **Result**: dense vs BM25 (hashing) MRR +0.042, CI [-0.056, +0.139], p = 0.625 -> not significant. Earlier README claims of "X beats Y" must be read through this.
 - **Limits**: ~18 questions means wide intervals by design; many metrics are compared at once, so some false positives are expected (no multiple-comparison correction); bootstrap resamples questions, not corpora.
+
+## D30 - Second, larger corpus (PEPs) and human-review tooling
+- **Why**: the Velmora corpus is 7 short fictional documents (12 chunks); every real-model result on it is near ceiling and cannot separate retrievers. Random ranking already scores MRR 0.22 there.
+- **Corpus**: `data/corpus_peps/` = Python PEPs 8, 20, 257, 572, 585, 604, 3107 (public domain / CC0), ~120 KB, 323 chunks; author e-mails stripped, header trimmed. Random-ranking MRR is 0.010, so scores mean something.
+- **Dataset**: `data/eval/dataset_peps_v0.1.0.json`, 33 questions (27 answerable, 6 must-refuse), all quotes single-line and verified unique by the validator. **Labels are Claude-authored and unverified** until the owner runs `python -m app.evaluation.review review --dataset ... --corpus ...`.
+- **Stand-in results (hashing embedder)**: see `docs/results/peps-*-hashing-*.json`; BM25 beats hashing-dense on MRR with a CI excluding 0, which is expected because the hashing embedder is lexical and weak. Real-model numbers are still owed.
+- **Tooling**: `app.evaluation.review` (`review` verifies labels interactively; `add` writes human-authored questions with quotes checked against the corpus).
+- **Limits**: question set is small and partly template-like; the multi-hop item is weak; a PEP corpus is documentation-style text, not messy enterprise PDFs.
