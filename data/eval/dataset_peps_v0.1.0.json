@@ -1,0 +1,564 @@
+{
+  "name": "peps-qa",
+  "version": "0.1.0",
+  "created": "2026-11-28",
+  "description": "33 questions over 7 real, public-domain Python PEPs (8, 20, 257, 572, 585, 604, 3107). Labels authored by Claude, NOT human-verified.",
+  "corpus_sha256": "f75894d51c4d9a3cf0bd27721bbf8fba8144fb5b414f6f7dc2e4346e33be5ef0",
+  "questions": [
+    {
+      "id": "p001",
+      "category": "direct_factual",
+      "question": "What is the maximum line length PEP 8 recommends?",
+      "answerable": true,
+      "reference_answer": "79 characters.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Limit all lines to a maximum of 79 characters.",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p002",
+      "category": "direct_factual",
+      "question": "How many characters should docstrings and comments be limited to?",
+      "answerable": true,
+      "reference_answer": "72 characters.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "lines to 79 characters (and docstrings/comments to 72).",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p003",
+      "category": "direct_factual",
+      "question": "How many spaces per indentation level does PEP 8 say to use?",
+      "answerable": true,
+      "reference_answer": "4 spaces.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Use 4 spaces per indentation level.",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p004",
+      "category": "paraphrase",
+      "question": "Which is preferred for indentation, tabs or spaces?",
+      "answerable": true,
+      "reference_answer": "Spaces.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Spaces are the preferred indentation method.",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p005",
+      "category": "paraphrase",
+      "question": "What naming convention should class names follow?",
+      "answerable": true,
+      "reference_answer": "CapWords.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Class names should normally use the CapWords convention.",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p006",
+      "category": "direct_factual",
+      "question": "How should function names be written according to PEP 8?",
+      "answerable": true,
+      "reference_answer": "Lowercase with words separated by underscores as necessary to improve readability.",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Use the function naming rules: lowercase with words separated by",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p007",
+      "category": "paraphrase",
+      "question": "Which single-letter variable names must never be used?",
+      "answerable": true,
+      "reference_answer": "'l' (lowercase el), 'O' (uppercase oh) and 'I' (uppercase eye).",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "Never use the characters 'l' (lowercase letter el), 'O' (uppercase",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p008",
+      "category": "direct_factual",
+      "question": "What quote style should docstrings always use?",
+      "answerable": true,
+      "reference_answer": "Triple double quotes.",
+      "evidence": [
+        {
+          "doc": "pep-0257.txt",
+          "quote": "For consistency, always use ``\"\"\"triple double quotes\"\"\"`` around",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p009",
+      "category": "paraphrase",
+      "question": "Which docstring form should be used if the docstring contains backslashes?",
+      "answerable": true,
+      "reference_answer": "Raw triple double quotes, r\"\"\"...\"\"\".",
+      "evidence": [
+        {
+          "doc": "pep-0257.txt",
+          "quote": "docstrings.  Use ``r\"\"\"raw triple double quotes\"\"\"`` if you use any",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p010",
+      "category": "paraphrase",
+      "question": "What must a multi-line docstring's summary line be separated from the rest by?",
+      "answerable": true,
+      "reference_answer": "A blank line.",
+      "evidence": [
+        {
+          "doc": "pep-0257.txt",
+          "quote": "tools; it is important that it fits on one line and is separated from",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p011",
+      "category": "direct_factual",
+      "question": "What does the operator in PEP 572 look like?",
+      "answerable": true,
+      "reference_answer": "NAME := expr.",
+      "evidence": [
+        {
+          "doc": "pep-0572.txt",
+          "quote": "expression using the notation ``NAME := expr``.",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p012",
+      "category": "direct_factual",
+      "question": "What is the informal name of the := operator?",
+      "answerable": true,
+      "reference_answer": "The walrus operator.",
+      "evidence": [
+        {
+          "doc": "pep-0572.txt",
+          "quote": "\"the walrus operator\". The construct's formal name is \"Assignment Expressions\"",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p013",
+      "category": "exact_identifier",
+      "question": "Which Python version introduced assignment expressions?",
+      "answerable": true,
+      "reference_answer": "Python 3.8.",
+      "evidence": [
+        {
+          "doc": "pep-0572.txt",
+          "quote": "Python-Version: 3.8",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p014",
+      "category": "paraphrase",
+      "question": "Is y := f(x) valid as a bare statement?",
+      "answerable": true,
+      "reference_answer": "No, it is invalid; it must be parenthesized, though that is not recommended.",
+      "evidence": [
+        {
+          "doc": "pep-0572.txt",
+          "quote": "    y := f(x)  # INVALID",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0572.txt",
+          "quote": "    (y := f(x))  # Valid, though not recommended",
+          "grade": 1
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p015",
+      "category": "direct_factual",
+      "question": "Starting from which Python version do standard collections like list support generic type parameters per PEP 585?",
+      "answerable": true,
+      "reference_answer": "Python 3.9.",
+      "evidence": [
+        {
+          "doc": "pep-0585.txt",
+          "quote": "Python-Version: 3.9",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p016",
+      "category": "direct_factual",
+      "question": "What does PEP 585 say about importing the generic aliases from typing?",
+      "answerable": true,
+      "reference_answer": "Importing those from typing is deprecated.",
+      "evidence": [
+        {
+          "doc": "pep-0585.txt",
+          "quote": "Importing those from ``typing`` is deprecated.  Due to :pep:`563` and the",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p017",
+      "category": "paraphrase",
+      "question": "When can the deprecated typing aliases be removed at the earliest?",
+      "answerable": true,
+      "reference_answer": "No sooner than Python 3.9's end of life, scheduled for October 2025.",
+      "evidence": [
+        {
+          "doc": "pep-0585.txt",
+          "quote": "module. Removal will occur no sooner than Python 3.9's end of life,",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0585.txt",
+          "quote": "scheduled for October 2025.",
+          "grade": 1
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p018",
+      "category": "direct_factual",
+      "question": "What does PEP 604 propose to allow instead of Union[X, Y]?",
+      "answerable": true,
+      "reference_answer": "Writing it as X | Y.",
+      "evidence": [
+        {
+          "doc": "pep-0604.txt",
+          "quote": "writing ``Union[X, Y]`` as ``X | Y``, and allows it to appear in",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p019",
+      "category": "exact_identifier",
+      "question": "Which Python version brought the X | Y union syntax?",
+      "answerable": true,
+      "reference_answer": "Python 3.10.",
+      "evidence": [
+        {
+          "doc": "pep-0604.txt",
+          "quote": "Python-Version: 3.10",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p020",
+      "category": "direct_factual",
+      "question": "What attribute holds a function's annotations?",
+      "answerable": true,
+      "reference_answer": "The function's __annotations__ attribute.",
+      "evidence": [
+        {
+          "doc": "pep-3107.txt",
+          "quote": "function's ``__annotations__`` attribute.  This attribute is",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p021",
+      "category": "direct_factual",
+      "question": "Does Python give function annotations any meaning by itself?",
+      "answerable": true,
+      "reference_answer": "No; it attaches no particular meaning or significance to them.",
+      "evidence": [
+        {
+          "doc": "pep-3107.txt",
+          "quote": "By itself, Python does not attach any particular meaning or",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p022",
+      "category": "direct_factual",
+      "question": "Can lambda functions have annotations?",
+      "answerable": true,
+      "reference_answer": "No, lambda's syntax does not support annotations.",
+      "evidence": [
+        {
+          "doc": "pep-3107.txt",
+          "quote": "``lambda``'s syntax does not support annotations.  The syntax of",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p023",
+      "category": "direct_factual",
+      "question": "Which line of the Zen of Python says namespaces are great?",
+      "answerable": true,
+      "reference_answer": "Namespaces are one honking great idea -- let's do more of those!",
+      "evidence": [
+        {
+          "doc": "pep-0020.txt",
+          "quote": "Namespaces are one honking great idea -- let's do more of those!",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p024",
+      "category": "multi_document",
+      "question": "Which came first as a Python version: generic list[int] annotations or the X | Y union syntax, and by how much?",
+      "answerable": true,
+      "reference_answer": "Generic collections (3.9, PEP 585) came one release before X | Y unions (3.10, PEP 604).",
+      "evidence": [
+        {
+          "doc": "pep-0585.txt",
+          "quote": "Python-Version: 3.9",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0604.txt",
+          "quote": "Python-Version: 3.10",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p025",
+      "category": "multi_document",
+      "question": "Which PEP covers annotations in Python 3.0 and which covers := in Python 3.8?",
+      "answerable": true,
+      "reference_answer": "PEP 3107 (3.0 function annotations) and PEP 572 (3.8 assignment expressions).",
+      "evidence": [
+        {
+          "doc": "pep-3107.txt",
+          "quote": "Python-Version: 3.0",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0572.txt",
+          "quote": "Python-Version: 3.8",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p026",
+      "category": "multi_document",
+      "question": "Both PEP 8 and PEP 257 give conventions for documentation text: what line limit does PEP 8 set for docstrings and what quote style does PEP 257 require?",
+      "answerable": true,
+      "reference_answer": "72 characters for docstrings/comments (PEP 8); triple double quotes (PEP 257).",
+      "evidence": [
+        {
+          "doc": "pep-0008.txt",
+          "quote": "lines to 79 characters (and docstrings/comments to 72).",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0257.txt",
+          "quote": "For consistency, always use ``\"\"\"triple double quotes\"\"\"`` around",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p027",
+      "category": "multi_hop",
+      "question": "How many Python releases separate function annotations from the X | Y union syntax? (3.0 to 3.10)",
+      "answerable": true,
+      "reference_answer": "The syntax arrived in 3.10, in PEP 604, after annotations in 3.0 (PEP 3107).",
+      "evidence": [
+        {
+          "doc": "pep-3107.txt",
+          "quote": "Python-Version: 3.0",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0604.txt",
+          "quote": "Python-Version: 3.10",
+          "grade": 2
+        }
+      ],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p028",
+      "category": "unanswerable",
+      "question": "What does PEP 8 say about using tabs inside f-strings in Python 3.14?",
+      "answerable": false,
+      "reference_answer": "The corpus does not say this.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p029",
+      "category": "unanswerable",
+      "question": "Who won the Python steering council election in 2024?",
+      "answerable": false,
+      "reference_answer": "The corpus does not say this.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p030",
+      "category": "unanswerable",
+      "question": "What is the recommended maximum number of arguments for a function?",
+      "answerable": false,
+      "reference_answer": "The corpus does not specify any such limit.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p031",
+      "category": "insufficient_evidence",
+      "question": "What is the exact speed-up from walrus operator in benchmarks?",
+      "answerable": false,
+      "reference_answer": "The corpus does not give benchmark speed-ups.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p032",
+      "category": "unanswerable",
+      "question": "Which PEP introduced match statements?",
+      "answerable": false,
+      "reference_answer": "None of these documents covers match statements.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    },
+    {
+      "id": "p033",
+      "category": "unanswerable",
+      "question": "What is the license text of the Python Software Foundation?",
+      "answerable": false,
+      "reference_answer": "Not covered by the corpus.",
+      "evidence": [],
+      "distractors": [],
+      "label_source": "claude_authored",
+      "human_verified": false
+    }
+  ]
+}

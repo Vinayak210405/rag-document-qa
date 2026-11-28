@@ -1,0 +1,2289 @@
+{
+  "schema_version": 1,
+  "run": {
+    "run_id": "peps-hybrid-hashing-20261128T112940Z-73c0c0eb",
+    "label": "peps-hybrid-hashing",
+    "created_at": "2026-11-28T11:29:40+00:00",
+    "dataset_path": "data/eval/dataset_peps_v0.1.0.json",
+    "git": {
+      "commit": "4a3b7927da97d85f1e47376e6893d51cce16fc58",
+      "uncommitted_changes": true
+    },
+    "environment": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.4",
+      "chromadb": "1.5.9"
+    }
+  },
+  "config": {
+    "label": "peps-hybrid-hashing",
+    "retriever": "hybrid",
+    "candidates": 20,
+    "rrf_k": 60,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "embedding_backend": "hashing",
+    "embedding_model": "hashing-1024",
+    "embedding_query_prefix": "",
+    "chunking": "sentence",
+    "semantic_percentile": 90.0,
+    "semantic_min_chars": 100,
+    "chunk_max_chars": 500,
+    "chunk_overlap_chars": 80,
+    "ks": [
+      1,
+      3,
+      5
+    ],
+    "embedding_dim": 1024,
+    "chunker": "sentence(max=500,overlap=80)"
+  },
+  "dataset": {
+    "name": "peps-qa",
+    "version": "0.1.0",
+    "corpus_sha256": "f75894d51c4d9a3cf0bd27721bbf8fba8144fb5b414f6f7dc2e4346e33be5ef0",
+    "n_questions": 33,
+    "n_answerable": 27,
+    "n_must_refuse": 6,
+    "labels_human_verified": 0,
+    "label_sources": {
+      "claude_authored": 33
+    }
+  },
+  "index": {
+    "documents": 7,
+    "chunks": 323,
+    "mean_chunk_chars": 428.0,
+    "embedded_texts": 323
+  },
+  "metrics": {
+    "definitions": {
+      "mrr": "mean reciprocal rank over the retrieved top-5 (MRR@5); a first relevant chunk below rank 5 counts as 0",
+      "hit@k": "1 if any of the top-k chunks contains required (grade 2) evidence",
+      "recall@k": "fraction of required evidence quotes fully contained in the top-k chunks",
+      "ndcg@k": "graded nDCG; every chunk in the index is judged by content, so the ideal ranking is exact"
+    },
+    "overall": {
+      "n": 27,
+      "mrr": 0.617284,
+      "hit@1": 0.518519,
+      "recall@1": 0.481481,
+      "ndcg@1": 0.518519,
+      "hit@3": 0.740741,
+      "recall@3": 0.703704,
+      "ndcg@3": 0.613207,
+      "hit@5": 0.740741,
+      "recall@5": 0.722222,
+      "ndcg@5": 0.631772
+    },
+    "by_category": {
+      "direct_factual": {
+        "n": 14,
+        "mrr": 0.642857,
+        "hit@1": 0.571429,
+        "recall@1": 0.571429,
+        "ndcg@1": 0.571429,
+        "hit@3": 0.714286,
+        "recall@3": 0.714286,
+        "ndcg@3": 0.633929,
+        "hit@5": 0.714286,
+        "recall@5": 0.714286,
+        "ndcg@5": 0.650872
+      },
+      "exact_identifier": {
+        "n": 2,
+        "mrr": 0.75,
+        "hit@1": 0.5,
+        "recall@1": 0.5,
+        "ndcg@1": 0.5,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.815465,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.815465
+      },
+      "multi_document": {
+        "n": 3,
+        "mrr": 0.444444,
+        "hit@1": 0.333333,
+        "recall@1": 0.166667,
+        "ndcg@1": 0.333333,
+        "hit@3": 0.666667,
+        "recall@3": 0.333333,
+        "ndcg@3": 0.306574,
+        "hit@5": 0.666667,
+        "recall@5": 0.5,
+        "ndcg@5": 0.394596
+      },
+      "multi_hop": {
+        "n": 1,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "paraphrase": {
+        "n": 7,
+        "mrr": 0.547619,
+        "hit@1": 0.428571,
+        "recall@1": 0.428571,
+        "ndcg@1": 0.428571,
+        "hit@3": 0.714286,
+        "recall@3": 0.714286,
+        "ndcg@3": 0.590133,
+        "hit@5": 0.714286,
+        "recall@5": 0.714286,
+        "ndcg@5": 0.590133
+      }
+    },
+    "reachability": {
+      "answerable_questions": 27,
+      "mean_required_quotes_reachable": 0.925926
+    },
+    "distractors": {
+      "questions_with_distractors": 0,
+      "distractor_above_gold_rate": null
+    },
+    "top1_score": {
+      "answerable": {
+        "n": 27,
+        "mean": 0.032408,
+        "min": 0.030579,
+        "max": 0.032787
+      },
+      "must_refuse": {
+        "n": 6,
+        "mean": 0.03213,
+        "min": 0.031099,
+        "max": 0.032787
+      }
+    },
+    "ties": {
+      "answerable_questions": 27,
+      "gold_tied_with_non_gold": 2,
+      "no_signal": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "p001",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "43a5f19975bfb0d3",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032018,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "4c6c12cd9740bf16",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032002,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "5c775fcd31f68568",
+          "doc_id": "pep-0008.txt",
+          "score": 0.03101,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "174f4cd3cddb4d1b",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030478,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "42d991a18a14cd68",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029958,
+          "grade": 2,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.613147,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.850345
+      },
+      "top1_score": 0.032018,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p002",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "42d991a18a14cd68",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032787,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "5c775fcd31f68568",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032258,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "cc72227137d19972",
+          "doc_id": "pep-0008.txt",
+          "score": 0.03125,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e51f4ced9fec89a8",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030536,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0e1b2a0fdaaeaa90",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029958,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.63093,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.63093
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p003",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "775fd0df9f68b13d",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e5dba1a2a901064b",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032258,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "afffa13779134aeb",
+          "doc_id": "pep-0257.txt",
+          "score": 0.031746,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "4c6c12cd9740bf16",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030777,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "768b50f172be424e",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030331,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p004",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "43a5f19975bfb0d3",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "130fe85eef9def68",
+          "doc_id": "pep-0257.txt",
+          "score": 0.031754,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "775fd0df9f68b13d",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031025,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "e5dba1a2a901064b",
+          "doc_id": "pep-0008.txt",
+          "score": 0.03101,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "451ac7bb98f8aa0c",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030798,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p005",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "16261d282472c2a8",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032266,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "f79d1b2a8bb7ae17",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032266,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "4dc711f47979f99c",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032258,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8cf50aeb75c1322c",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030777,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0d96dbf72ebd7b30",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030777,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.333333,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.5
+      },
+      "top1_score": 0.032266,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p006",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "620cec266a9a460f",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031754,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6c5ea1cd9ed8d784",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031498,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "e51f4ced9fec89a8",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030679,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "5844108d29a2ee73",
+          "doc_id": "pep-3107.txt",
+          "score": 0.030478,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8cf50aeb75c1322c",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029877,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.031754,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p007",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "8cf50aeb75c1322c",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032522,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "40be19ddd89b3cfe",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032266,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "620cec266a9a460f",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032002,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6c5ea1cd9ed8d784",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029877,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "16261d282472c2a8",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029644,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.63093,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.63093
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p008",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "0c8d0cce8a321a47",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0d96dbf72ebd7b30",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031025,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "7238cc0c36b04135",
+          "doc_id": "pep-0257.txt",
+          "score": 0.030835,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0e1b2a0fdaaeaa90",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030018,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "e51f4ced9fec89a8",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029911,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p009",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "85d3170e8c9e685b",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032266,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "3bed7c6821b8f5c2",
+          "doc_id": "pep-0257.txt",
+          "score": 0.030415,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "cdafbd3814e43d66",
+          "doc_id": "pep-0257.txt",
+          "score": 0.030331,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "4a7c157107a3620b",
+          "doc_id": "pep-0257.txt",
+          "score": 0.029469,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "2c3578cd2274b879",
+          "doc_id": "pep-0257.txt",
+          "score": 0.029324,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.032266,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p010",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "2c09bb22507711f9",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "4f4df87259c7ebf4",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2959eb52db2674ed",
+          "doc_id": "pep-0257.txt",
+          "score": 0.031746,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "1f94303537b8890e",
+          "doc_id": "pep-0008.txt",
+          "score": 0.028992,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "2cc21d3fe89c5cac",
+          "doc_id": "pep-0008.txt",
+          "score": 0.02879,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p011",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "c74f71350a83c7f3",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030579,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "60ee4bfb0d7c8b51",
+          "doc_id": "pep-0572.txt",
+          "score": 0.029907,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d86ecad05b7739c0",
+          "doc_id": "pep-3107.txt",
+          "score": 0.029469,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "1aff67631193d73d",
+          "doc_id": "pep-0572.txt",
+          "score": 0.029052,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "d4be8dbba846d86c",
+          "doc_id": "pep-0572.txt",
+          "score": 0.028139,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.030579,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p012",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "1aff67631193d73d",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031514,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "bb454680fa5f9e38",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031099,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "735b8e55642781de",
+          "doc_id": "pep-0604.txt",
+          "score": 0.03101,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "60ee4bfb0d7c8b51",
+          "doc_id": "pep-0572.txt",
+          "score": 0.029907,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "13ce195547f0f0db",
+          "doc_id": "pep-0604.txt",
+          "score": 0.029199,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.031514,
+      "reachable": 0.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p013",
+      "category": "exact_identifier",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "95137edc76991202",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031778,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "174f4cd3cddb4d1b",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031778,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "b47faffb6512ab09",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031281,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8993bf44c98308a6",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030835,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6d8a30a4f5ee78da",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030366,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.63093,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.63093
+      },
+      "top1_score": 0.031778,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": true,
+      "no_signal": false
+    },
+    {
+      "id": "p014",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "8c3a28207dd4ffff",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "95137edc76991202",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032258,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "bd10275656eb887e",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031025,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f1bd8e8867bd4109",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030579,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "adc605c6362a2c08",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030536,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p015",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "ac6d36d3f75e5386",
+          "doc_id": "pep-0585.txt",
+          "score": 0.032787,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "57567bdb26ff4e69",
+          "doc_id": "pep-0585.txt",
+          "score": 0.031754,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "23fc27bd050d4141",
+          "doc_id": "pep-0585.txt",
+          "score": 0.031498,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0fc48b484e1abaa7",
+          "doc_id": "pep-0604.txt",
+          "score": 0.031281,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8881dc6b98ea8bb8",
+          "doc_id": "pep-0585.txt",
+          "score": 0.031025,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p016",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "1f67ac456bbd5d4d",
+          "doc_id": "pep-0585.txt",
+          "score": 0.032522,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0fc48b484e1abaa7",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032002,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ac6d36d3f75e5386",
+          "doc_id": "pep-0585.txt",
+          "score": 0.031778,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "5f449660608b25fe",
+          "doc_id": "pep-0585.txt",
+          "score": 0.030798,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "a25497c8db7f4015",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030303,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p017",
+      "category": "paraphrase",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "1f67ac456bbd5d4d",
+          "doc_id": "pep-0585.txt",
+          "score": 0.032787,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "5f449660608b25fe",
+          "doc_id": "pep-0585.txt",
+          "score": 0.032002,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "1b3fdcfe9b3e821a",
+          "doc_id": "pep-0585.txt",
+          "score": 0.029911,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "735b8e55642781de",
+          "doc_id": "pep-0604.txt",
+          "score": 0.029469,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "4cf8becdd21662d3",
+          "doc_id": "pep-0604.txt",
+          "score": 0.029199,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 0.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p018",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "c4e201878a77bb68",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0fc48b484e1abaa7",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032002,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6d8a30a4f5ee78da",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031054,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0b56c5f2f86bb17d",
+          "doc_id": "pep-0572.txt",
+          "score": 0.03101,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "13ce195547f0f0db",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030366,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p019",
+      "category": "exact_identifier",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "c4e201878a77bb68",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032522,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "8993bf44c98308a6",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032018,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "7114aa1011ab835a",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0fc48b484e1abaa7",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030214,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "13ce195547f0f0db",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030159,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p020",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "2fb829ead4a15efe",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "5844108d29a2ee73",
+          "doc_id": "pep-3107.txt",
+          "score": 0.031498,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "64ec79c109ec5138",
+          "doc_id": "pep-3107.txt",
+          "score": 0.031258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c010ab97e3c37e54",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030214,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.030214,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p021",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "64ec79c109ec5138",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.031514,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "0377db78a2356827",
+          "doc_id": "pep-3107.txt",
+          "score": 0.030018,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "ac6d36d3f75e5386",
+          "doc_id": "pep-0585.txt",
+          "score": 0.029958,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0669652a3094bafc",
+          "doc_id": "pep-3107.txt",
+          "score": 0.029911,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p022",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "21f311fac3a1f79e",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032522,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0377db78a2356827",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032522,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "0669652a3094bafc",
+          "doc_id": "pep-3107.txt",
+          "score": 0.031498,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c010ab97e3c37e54",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030777,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "49f34244d95b30c2",
+          "doc_id": "pep-0572.txt",
+          "score": 0.029958,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.63093,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.63093
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": true,
+      "no_signal": false
+    },
+    {
+      "id": "p023",
+      "category": "direct_factual",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "7376ff02ea2f47e7",
+          "doc_id": "pep-0020.txt",
+          "score": 0.031754,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "6edc2eb3202e18f1",
+          "doc_id": "pep-0020.txt",
+          "score": 0.030679,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c5c1be80daafb7f1",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029324,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "52fb4626b75f6084",
+          "doc_id": "pep-0257.txt",
+          "score": 0.02901,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "b69e46927e8ae05f",
+          "doc_id": "pep-0572.txt",
+          "score": 0.028309,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.031754,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p024",
+      "category": "multi_document",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "32e516d6c1d61b00",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032522,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ac6d36d3f75e5386",
+          "doc_id": "pep-0585.txt",
+          "score": 0.031754,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c4e201878a77bb68",
+          "doc_id": "pep-0604.txt",
+          "score": 0.031498,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "13ce195547f0f0db",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030679,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "dff06e6a13058562",
+          "doc_id": "pep-0572.txt",
+          "score": 0.03009,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.333333,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 0.5,
+        "ndcg@3": 0.306574,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "ndcg@5": 0.306574
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p025",
+      "category": "multi_document",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "0669652a3094bafc",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032522,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d8bf492ee2372b37",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.03125,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "174f4cd3cddb4d1b",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031025,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "b7a8192bf2a93e81",
+          "doc_id": "pep-0585.txt",
+          "score": 0.030886,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 0.5,
+        "ndcg@3": 0.613147,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.877215
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p026",
+      "category": "multi_document",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "afffa13779134aeb",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032522,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0e1b2a0fdaaeaa90",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032522,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d8bf492ee2372b37",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c5c1be80daafb7f1",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031258,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "3dd448894630b8ae",
+          "doc_id": "pep-0008.txt",
+          "score": 0.03125,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 0.0,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit@3": 0.0,
+        "recall@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "top1_score": 0.032522,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p027",
+      "category": "multi_hop",
+      "answerable": true,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "c4e201878a77bb68",
+          "doc_id": "pep-0604.txt",
+          "score": 0.032787,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "0669652a3094bafc",
+          "doc_id": "pep-3107.txt",
+          "score": 0.032002,
+          "grade": 2,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.031754,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a25497c8db7f4015",
+          "doc_id": "pep-0604.txt",
+          "score": 0.030579,
+          "grade": 0,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "adc605c6362a2c08",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030536,
+          "grade": 0,
+          "distractor": false
+        }
+      ],
+      "metrics": {
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "ndcg@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "top1_score": 0.032787,
+      "reachable": 1.0,
+      "distractor_above_gold": null,
+      "tie_with_gold": false,
+      "no_signal": false
+    },
+    {
+      "id": "p028",
+      "category": "unanswerable",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "afffa13779134aeb",
+          "doc_id": "pep-0257.txt",
+          "score": 0.031545,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "174f4cd3cddb4d1b",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031514,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "43a5f19975bfb0d3",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030579,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "d8bf492ee2372b37",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030118,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.02967,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.031545,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    },
+    {
+      "id": "p029",
+      "category": "unanswerable",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "a04d58cc64380020",
+          "doc_id": "pep-0008.txt",
+          "score": 0.031099,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "48797a291dadbd00",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030536,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "b7a8192bf2a93e81",
+          "doc_id": "pep-0585.txt",
+          "score": 0.029551,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "871ec4d456d2ae8b",
+          "doc_id": "pep-3107.txt",
+          "score": 0.029469,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "d8bf492ee2372b37",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029211,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.031099,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    },
+    {
+      "id": "p030",
+      "category": "unanswerable",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "43a5f19975bfb0d3",
+          "doc_id": "pep-0008.txt",
+          "score": 0.032787,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "4a7c157107a3620b",
+          "doc_id": "pep-0257.txt",
+          "score": 0.031054,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c010ab97e3c37e54",
+          "doc_id": "pep-0008.txt",
+          "score": 0.030777,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "6d70d64aacc342b8",
+          "doc_id": "pep-3107.txt",
+          "score": 0.03009,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "0d96dbf72ebd7b30",
+          "doc_id": "pep-0008.txt",
+          "score": 0.029437,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.032787,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    },
+    {
+      "id": "p031",
+      "category": "insufficient_evidence",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "1aff67631193d73d",
+          "doc_id": "pep-0572.txt",
+          "score": 0.031778,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "3062256519e9e752",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030159,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "016459957c34865e",
+          "doc_id": "pep-0008.txt",
+          "score": 0.02971,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "60ee4bfb0d7c8b51",
+          "doc_id": "pep-0572.txt",
+          "score": 0.029643,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "d4be8dbba846d86c",
+          "doc_id": "pep-0572.txt",
+          "score": 0.028446,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.031778,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    },
+    {
+      "id": "p032",
+      "category": "unanswerable",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "de7f758000dee200",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032787,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "2e604208a9487108",
+          "doc_id": "pep-0572.txt",
+          "score": 0.032258,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f22a3e27112f43b",
+          "doc_id": "pep-3107.txt",
+          "score": 0.03055,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "84b9e69c186e28d9",
+          "doc_id": "pep-0572.txt",
+          "score": 0.030366,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "11975c563ccef96b",
+          "doc_id": "pep-0585.txt",
+          "score": 0.03031,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.032787,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    },
+    {
+      "id": "p033",
+      "category": "unanswerable",
+      "answerable": false,
+      "hits": [
+        {
+          "rank": 1,
+          "chunk_id": "f38d72396d6baa12",
+          "doc_id": "pep-0257.txt",
+          "score": 0.032787,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "db7f51ce3fceeb33",
+          "doc_id": "pep-0585.txt",
+          "score": 0.032002,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6edc2eb3202e18f1",
+          "doc_id": "pep-0020.txt",
+          "score": 0.030777,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "0ea34eba4e1cd8d9",
+          "doc_id": "pep-0008.txt",
+          "score": 0.028898,
+          "grade": null,
+          "distractor": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "4a7c157107a3620b",
+          "doc_id": "pep-0257.txt",
+          "score": 0.028485,
+          "grade": null,
+          "distractor": false
+        }
+      ],
+      "metrics": null,
+      "top1_score": 0.032787,
+      "reachable": null,
+      "distractor_above_gold": null,
+      "tie_with_gold": null,
+      "no_signal": false
+    }
+  ],
+  "baselines": {
+    "random": {
+      "description": "expected metrics of a uniformly random ranking of the index (seeded Monte-Carlo control)",
+      "trials": 200,
+      "seed": 0,
+      "overall": {
+        "n": 27,
+        "mrr": 0.009657,
+        "hit@1": 0.004444,
+        "recall@1": 0.003426,
+        "ndcg@1": 0.004444,
+        "hit@3": 0.012593,
+        "recall@3": 0.010556,
+        "ndcg@3": 0.007401,
+        "hit@5": 0.02037,
+        "recall@5": 0.017315,
+        "ndcg@5": 0.010175
+      }
+    }
+  },
+  "latency": {
+    "indexing_seconds": 0.41,
+    "retrieval_ms": {
+      "mean": 3.771,
+      "p50": 1.785,
+      "p95": 2.388,
+      "max": 67.485,
+      "note": "includes query embedding; p95 over a few dozen questions is only indicative"
+    },
+    "per_question_ms": {
+      "p001": 67.485,
+      "p002": 2.274,
+      "p003": 2.165,
+      "p004": 2.029,
+      "p005": 1.784,
+      "p006": 2.148,
+      "p007": 1.771,
+      "p008": 1.577,
+      "p009": 1.829,
+      "p010": 2.147,
+      "p011": 1.817,
+      "p012": 1.741,
+      "p013": 1.598,
+      "p014": 1.785,
+      "p015": 2.226,
+      "p016": 1.977,
+      "p017": 1.803,
+      "p018": 1.984,
+      "p019": 1.601,
+      "p020": 1.456,
+      "p021": 1.822,
+      "p022": 1.388,
+      "p023": 1.871,
+      "p024": 2.559,
+      "p025": 1.756,
+      "p026": 1.856,
+      "p027": 1.679,
+      "p028": 1.667,
+      "p029": 1.213,
+      "p030": 1.497,
+      "p031": 1.401,
+      "p032": 1.224,
+      "p033": 1.328
+    },
+    "tokens_and_cost": null
+  },
+  "results_sha256": "73c0c0ebcf75cb81258d85b1e5cbdcd86300057f270c2f3ee32c3abc7b08adec"
+}
