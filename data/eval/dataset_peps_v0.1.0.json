@@ -20,7 +20,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p002",
@@ -37,7 +37,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p003",
@@ -54,7 +54,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p004",
@@ -71,7 +71,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p005",
@@ -88,7 +88,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p006",
@@ -105,7 +105,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p007",
@@ -122,7 +122,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p008",
@@ -139,7 +139,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p009",
@@ -156,7 +156,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p010",
@@ -173,7 +173,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p011",
@@ -190,7 +190,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p012",
@@ -207,7 +207,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p013",
@@ -224,7 +224,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p014",
@@ -246,7 +246,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p015",
@@ -263,7 +263,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p016",
@@ -280,7 +280,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p017",
@@ -302,7 +302,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p018",
@@ -319,7 +319,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p019",
@@ -336,7 +336,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p020",
@@ -353,7 +353,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p021",
@@ -370,7 +370,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p022",
@@ -387,7 +387,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p023",
@@ -404,7 +404,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p024",
@@ -426,7 +426,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p025",
@@ -448,7 +448,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p026",
@@ -470,7 +470,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p027",
@@ -503,7 +503,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p029",
@@ -514,7 +514,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p030",
@@ -525,7 +525,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p031",
@@ -536,7 +536,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p032",
@@ -547,7 +547,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p033",
@@ -558,7 +558,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     }
   ]
 }
