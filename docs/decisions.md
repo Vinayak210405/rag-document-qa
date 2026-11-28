@@ -260,3 +260,9 @@ and documented, not hidden. A lexical embedder cannot tell "20 days" from "24 da
 - LlamaIndex scores are `exp(-distance)`, ours are cosine; only ranks are comparable. The comparison retriever does not support
   access control and is not used by the service.
 - Not done: LlamaIndex ingestion/chunking/query-engine pipelines (would require a different chunker and prompt, confounding the comparison).
+
+## D29 - Paired bootstrap CIs and sign test in benchmark comparison
+- **Problem**: with 18 answerable questions, a delta such as MRR +0.042 (BM25 vs dense, stand-in embedder) looks like a result but is one question.
+- **Decision**: `app.evaluation.stats` (stdlib, seeded) gives a percentile-bootstrap 95% CI of the mean paired per-question difference and an exact two-sided sign test. `compare` prints both and labels a change "significant" only if the CI excludes 0 *and* sign p < 0.05.
+- **Result**: dense vs BM25 (hashing) MRR +0.042, CI [-0.056, +0.139], p = 0.625 -> not significant. Earlier README claims of "X beats Y" must be read through this.
+- **Limits**: ~18 questions means wide intervals by design; many metrics are compared at once, so some false positives are expected (no multiple-comparison correction); bootstrap resamples questions, not corpora.
