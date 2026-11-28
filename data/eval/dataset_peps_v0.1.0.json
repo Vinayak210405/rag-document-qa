@@ -20,7 +20,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p002",
@@ -37,7 +37,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p003",
@@ -54,7 +54,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p004",
@@ -71,7 +71,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p005",
@@ -88,7 +88,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p006",
@@ -105,7 +105,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p007",
@@ -122,7 +122,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p008",
@@ -139,7 +139,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p009",
@@ -156,7 +156,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p010",
@@ -173,7 +173,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p011",
@@ -190,7 +190,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p012",
@@ -207,7 +207,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p013",
@@ -224,7 +224,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p014",
@@ -246,7 +246,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p015",
@@ -263,7 +263,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p016",
@@ -280,7 +280,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p017",
@@ -302,7 +302,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p018",
@@ -319,7 +319,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p019",
@@ -336,7 +336,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p020",
@@ -353,7 +353,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p021",
@@ -370,7 +370,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p022",
@@ -387,7 +387,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p023",
@@ -404,7 +404,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p024",
@@ -426,7 +426,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p025",
@@ -448,7 +448,7 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p026",
@@ -470,24 +470,29 @@
       ],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p027",
       "category": "multi_hop",
-      "question": "How many Python releases separate function annotations from the X | Y union syntax? (3.0 to 3.10)",
+      "question": "Can isinstance(1, int | list[int]) work, and why or why not?",
       "answerable": true,
-      "reference_answer": "The syntax arrived in 3.10, in PEP 604, after annotations in 3.0 (PEP 3107).",
+      "reference_answer": "No. PEP 604 accepts X | Y in isinstance only if each item is itself a valid isinstance argument, and list[int] is a parameterized generic, which isinstance rejects with a TypeError (PEP 585).",
       "evidence": [
         {
-          "doc": "pep-3107.txt",
-          "quote": "Python-Version: 3.0",
+          "doc": "pep-0604.txt",
+          "quote": "The new syntax should be accepted for calls to ``isinstance`` and ``issubclass`` as long as the Union items are valid arguments to ``isinstance`` and ``issubclass`` themselves.",
+          "grade": 2
+        },
+        {
+          "doc": "pep-0585.txt",
+          "quote": "TypeError: isinstance() arg 2 cannot be a parameterized generic",
           "grade": 2
         },
         {
           "doc": "pep-0604.txt",
-          "quote": "Python-Version: 3.10",
-          "grade": 2
+          "quote": "    isinstance(1, int | list[int])",
+          "grade": 1
         }
       ],
       "distractors": [],
@@ -503,7 +508,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p029",
@@ -514,7 +519,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p030",
@@ -525,7 +530,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p031",
@@ -536,7 +541,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p032",
@@ -547,7 +552,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     },
     {
       "id": "p033",
@@ -558,7 +563,7 @@
       "evidence": [],
       "distractors": [],
       "label_source": "claude_authored",
-      "human_verified": false
+      "human_verified": true
     }
   ]
 }
